@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Smart Irrigation Dashboard</title>
+
+<!-- PWA: manifest & theme -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2027">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SmartIrrigation">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="description" content="AI Powered Smart Farming System — monitor soil, temperature, pH, and more.">
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+<div class="loginContainer">
+
+<h1 class="loginTitle">
+🌱 Smart Irrigation
+</h1>
+
+<p class="loginSub">
+AI Powered Farming System
+</p>
+
+<input 
+type="text" 
+id="username"
+placeholder="Enter Username"
+/>
+
+<input 
+type="password" 
+id="password"
+placeholder="Enter Password"
+/>
+
+<button onclick="login()">
+Login
+</button>
+
+<p id="loginError"></p>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard">
+
+<!-- HEADER -->
+
+<h1 class="header">
+🌱 Smart Irrigation Dashboard
+</h1>
+
+<div class="subtext">
+AI Powered Smart Farming System
+</div>
+
+<!-- TOP ACTIONS -->
+
+<div class="topActions">
+
+<button class="modeBtn" onclick="toggleTheme()">
+🌙 Toggle Theme
+</button>
+
+<div class="liveTime" id="liveClock">
+Loading...
+</div>
+
+<!-- PWA Install button — hidden by default, shown only when browser supports it -->
+<button class="installBtn" id="installBtn" onclick="installApp()" style="display:none;">
+  📲 Install App
+</button>
+
+</div>
+
+<!-- STATUS -->
+
+<div class="status">
+
+<div>🌐 WiFi Connected</div>
+
+<div>💧 Pump Running</div>
+
+<div>⚡ ESP32 Online</div>
+
+</div>
+
+<!-- AI HEALTH -->
+
+<div class="advisorSection">
+
+<div class="advisorCard">
+
+<div class="advisorHeader">
+🤖 AI Farm Health Advisor
+</div>
+
+<div class="advisorSub">
+Smart Prediction & Health Analysis
+</div>
+
+<div class="healthMessage" id="healthMessage">
+🌱 Farm conditions healthy.
+</div>
+
+</div>
+
+</div>
+
+<!-- HOME PAGE -->
+
+<div id="homePage">
+
+<div class="container">
+
+<!-- SOIL -->
+
+<div class="card"
+onclick="openDetails('🌿 Soil Moisture','60%','91%','30%',moistureData)">
+
+<div class="icon">🌿</div>
+
+<div class="title">Soil Moisture</div>
+
+<div class="value green">72%</div>
+
+</div>
+
+<!-- TEMP -->
+
+<div class="card"
+onclick="openDetails('🌡️ Temperature','29°C','38°C','22°C',tempData)">
+
+<div class="icon">🌡️</div>
+
+<div class="title">Temperature</div>
+
+<div class="value yellow">29°C</div>
+
+</div>
+
+<!-- HUMIDITY -->
+
+<div class="card"
+onclick="openDetails('💨 Humidity','65%','88%','40%',humData)">
+
+<div class="icon">💨</div>
+
+<div class="title">Humidity</div>
+
+<div class="value blue">65%</div>
+
+</div>
+
+<!-- TDS -->
+
+<div class="card"
+onclick="openDetails('💧 TDS','320','480','180',tdsData)">
+
+<div class="icon">💧</div>
+
+<div class="title">TDS Level</div>
+
+<div class="value">320</div>
+
+</div>
+
+<!-- PH -->
+
+<div class="card"
+onclick="openDetails('🧪 pH Value','6.8','8.2','5.5',phData)">
+
+<div class="icon">🧪</div>
+
+<div class="title">pH Value</div>
+
+<div class="value green">6.8</div>
+
+</div>
+
+<!-- WATER -->
+
+<div class="card"
+onclick="openDetails('🚰 Water Level','1800','2500','900',waterData)">
+
+<div class="icon">🚰</div>
+
+<div class="title">Water Level</div>
+
+<div class="value blue">1800</div>
+
+</div>
+
+<!-- PUMP -->
+
+<div class="card"
+onclick="openDetails('⚙️ Pump Runtime','12 Minutes','45 Minutes','3 Minutes',pumpData)">
+
+<div class="icon">⚙️</div>
+
+<div class="title">Pump Runtime</div>
+
+<div class="value green">12m</div>
+
+</div>
+
+<!-- MODE -->
+
+<div class="card"
+onclick="openDetails('🤖 System Mode','AUTO','AUTO','MANUAL',modeData)">
+
+<div class="icon">🤖</div>
+
+<div class="title">System Mode</div>
+
+<div class="value">AUTO</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DETAILS PAGE -->
+
+<div id="detailsPage">
+
+<button class="backBtn" onclick="goHome()">
+← Back
+</button>
+
+<h1 id="detailHeading"></h1>
+
+<div class="detailGrid">
+
+<div class="detailCard">
+
+<div class="detailTitle">
+Current Value
+</div>
+
+<div class="detailValue" id="currentValue">
+0
+</div>
+
+</div>
+
+<div class="detailCard">
+
+<div class="detailTitle">
+Highest Value
+</div>
+
+<div class="detailValue" id="highestValue">
+0
+</div>
+
+</div>
+
+<div class="detailCard">
+
+<div class="detailTitle">
+Lowest Value
+</div>
+
+<div class="detailValue" id="lowestValue">
+0
+</div>
+
+</div>
+
+</div>
+
+<div class="graphBox">
+
+<canvas id="sensorChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="cursorGlow"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

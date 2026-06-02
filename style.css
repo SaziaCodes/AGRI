@@ -1,0 +1,568 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Space Grotesk',sans-serif;
+
+background:linear-gradient(
+-45deg,
+#0f2027,
+#203a43,
+#2c5364,
+#533483,
+#136a8a
+);
+
+background-size:400% 400%;
+
+animation:gradientBG 15s ease infinite;
+
+color:white;
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+position:relative;
+}
+
+@keyframes gradientBG{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+body::before{
+
+content:'';
+
+position:fixed;
+
+width:500px;
+height:500px;
+
+background:#00e676;
+
+border-radius:50%;
+
+filter:blur(180px);
+
+top:-100px;
+left:-100px;
+
+opacity:0.10;
+
+z-index:-1;
+}
+
+body::after{
+
+content:'';
+
+position:fixed;
+
+width:500px;
+height:500px;
+
+background:#2962ff;
+
+border-radius:50%;
+
+filter:blur(180px);
+
+bottom:-100px;
+right:-100px;
+
+opacity:0.10;
+
+z-index:-1;
+}
+
+/* LOGIN */
+
+#loginPage{
+
+width:100%;
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+}
+
+.loginContainer{
+
+width:380px;
+
+padding:40px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(10px);
+
+text-align:center;
+
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+
+.loginTitle{
+
+font-size:40px;
+
+font-weight:700;
+
+color:#00e676;
+}
+
+.loginSub{
+
+margin-top:10px;
+
+margin-bottom:30px;
+
+color:#d0d0d0;
+}
+
+.loginContainer input{
+
+width:100%;
+
+padding:16px;
+
+margin-top:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:15px;
+
+background:rgba(255,255,255,0.1);
+
+color:white;
+
+font-size:16px;
+}
+
+.loginContainer button{
+
+width:100%;
+
+padding:16px;
+
+margin-top:25px;
+
+border:none;
+
+border-radius:15px;
+
+background:linear-gradient(
+135deg,
+#2962ff,
+#00c853
+);
+
+color:white;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:0.3s;
+}
+
+.loginContainer button:hover{
+
+transform:scale(1.03);
+}
+
+#loginError{
+
+margin-top:15px;
+
+color:#ff5252;
+}
+
+#dashboard{
+display:none;
+}
+
+.header{
+
+padding:28px;
+
+text-align:center;
+
+font-size:42px;
+
+font-weight:700;
+}
+
+.subtext{
+
+text-align:center;
+
+color:#d0d0d0;
+}
+
+.topActions{
+
+width:90%;
+
+margin:auto;
+
+margin-top:25px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+flex-wrap:wrap;
+}
+
+.modeBtn,
+.backBtn{
+
+padding:14px 24px;
+
+border:none;
+
+border-radius:14px;
+
+background:linear-gradient(
+135deg,
+#2962ff,
+#00c853
+);
+
+color:white;
+
+cursor:pointer;
+
+font-weight:600;
+}
+
+.status{
+
+width:90%;
+
+margin:auto;
+
+margin-top:30px;
+
+background:rgba(255,255,255,0.08);
+
+padding:20px;
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+flex-wrap:wrap;
+}
+
+.advisorSection{
+
+width:90%;
+
+margin:auto;
+
+margin-top:35px;
+}
+
+.advisorCard{
+
+background:rgba(255,255,255,0.08);
+
+padding:35px;
+
+border-radius:30px;
+}
+
+.advisorHeader{
+
+font-size:34px;
+
+font-weight:700;
+
+color:#00e676;
+}
+
+.advisorSub{
+
+margin-top:8px;
+
+color:#d0d0d0;
+}
+
+.healthMessage{
+
+margin-top:25px;
+
+background:rgba(0,230,118,0.10);
+
+padding:22px;
+
+border-radius:18px;
+}
+
+.container{
+
+width:90%;
+
+margin:auto;
+
+margin-top:40px;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+}
+
+.card{
+
+background:rgba(255,255,255,0.08);
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+cursor:pointer;
+
+transition:0.4s;
+}
+
+.card:hover{
+
+transform:
+translateY(-10px)
+scale(1.02);
+}
+
+.icon{
+font-size:50px;
+}
+
+.title{
+
+margin-top:15px;
+
+font-size:20px;
+}
+
+.value{
+
+margin-top:15px;
+
+font-size:45px;
+
+font-weight:700;
+}
+
+.green{
+color:#00e676;
+}
+
+.yellow{
+color:#ffd740;
+}
+
+.blue{
+color:#40c4ff;
+}
+
+#detailsPage{
+
+display:none;
+
+width:90%;
+
+margin:auto;
+
+margin-top:40px;
+}
+
+.detailGrid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+
+margin-top:30px;
+}
+
+.detailCard{
+
+background:rgba(255,255,255,0.08);
+
+padding:30px;
+
+border-radius:20px;
+}
+
+.detailValue{
+
+margin-top:15px;
+
+font-size:45px;
+
+color:#00e676;
+}
+
+.graphBox{
+
+margin-top:40px;
+
+background:rgba(255,255,255,0.08);
+
+padding:30px;
+
+border-radius:20px;
+}
+
+.cursorGlow{
+
+width:220px;
+height:220px;
+
+position:fixed;
+
+background:radial-gradient(
+circle,
+rgba(0,230,118,0.08),
+transparent 70%
+);
+
+border-radius:50%;
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+}
+
+.lightMode{
+
+background:linear-gradient(
+-45deg,
+#dbeafe,
+#e0f2fe,
+#ede9fe
+);
+
+color:#111827;
+}
+
+.lightMode .card,
+.lightMode .advisorCard,
+.lightMode .detailCard,
+.lightMode .graphBox,
+.lightMode .status{
+
+background:rgba(255,255,255,0.7);
+
+color:#111;
+}
+
+@media(max-width:768px){
+
+.header{
+font-size:32px;
+}
+
+.topActions{
+flex-direction:column;
+gap:15px;
+}
+
+.status{
+flex-direction:column;
+gap:15px;
+}
+
+}
+/* ============================================================
+   PWA — Install Button
+   ============================================================ */
+
+.installBtn {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00c853, #2962ff);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 0 20px rgba(0, 200, 83, 0.35);
+  animation: installPulse 2.5s ease-in-out infinite;
+}
+
+.installBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 200, 83, 0.55);
+}
+
+@keyframes installPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(0, 200, 83, 0.35); }
+  50%       { box-shadow: 0 0 36px rgba(0, 200, 83, 0.65); }
+}
+
+/* Light mode override */
+.lightMode .installBtn {
+  box-shadow: 0 4px 16px rgba(41, 98, 255, 0.30);
+}
+
+/* ============================================================
+   PWA — standalone / installed app polish
+   ============================================================ */
+
+/* Extra top padding when running as installed PWA (no browser chrome) */
+@media (display-mode: standalone) {
+  .header {
+    padding-top: 48px; /* account for status bar on mobile */
+  }
+}
+
+/* Safe-area insets for notched / dynamic-island phones */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
