@@ -566,3 +566,17 @@ body {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
+.logo,
+.dashboardLogo {
+    display: block;
+    width: 100px;
+    height: auto;
+    margin: 0 auto 15px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px #00ff99)
+            drop-shadow(0 0 20px rgba(0,255,153,0.5));
+}
+
+.dashboardLogo {
+    width: 120px;
+}
